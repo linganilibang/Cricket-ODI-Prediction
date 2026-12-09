@@ -1,8 +1,32 @@
 # ODI Win Predictor
 
-Predicts which team wins a men's One Day International, using only what is known before the first ball.
+A Python machine-learning project for predicting men's One Day International (ODI) match winners using information available before the first ball.
 
-Built with Python (pandas, scikit-learn). Data from [Cricsheet](https://cricsheet.org) (ODC-By licence, credit Cricsheet when you share it).
+The project builds a reproducible analysis pipeline around historical Cricsheet data, compares baseline and machine-learning models, evaluates predictions with chronological and walk-forward testing, and includes an interactive HTML dashboard.
+
+**Project dashboard:** [Open the dashboard HTML file](odi_dashboard.html) (download the file and open it in a browser to use its interactive pages).
+
+**Tech stack:** Python · pandas · NumPy · scikit-learn · Matplotlib · HTML/CSS/JavaScript
+
+## Results at a glance
+
+| Evaluation | Best reported model | Accuracy |
+|---|---|---:|
+| Held-out test (472 matches, 2023 onward) | Gradient Boosting | 66.5% |
+| Walk-forward test (1,118 matches, 2016–2026) | Logistic Regression, all features | 67.4% |
+
+These are historical test results, not guarantees of future performance. The evaluation section below explains overlap between test periods and other limitations.
+
+**Data source:** [Cricsheet](https://cricsheet.org) (ODC-By licence; credit Cricsheet when sharing derived data).
+
+## Project guide
+
+- [Data and preparation](#data)
+- [Features and modelling](#method)
+- [Held-out test and walk-forward evaluation](#test)
+- [Findings and limitations](#what-i-found)
+- [Run the project locally](#run-it)
+- [Interactive predictor and player explorer](#predict-a-match-dashboard-page)
 
 ## Data
 
