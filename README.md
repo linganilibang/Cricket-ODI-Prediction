@@ -1,71 +1,55 @@
 # ODI Win Predictor
 
-A reproducible machine-learning project that estimates the winner of a men's One Day International (ODI) cricket match using information available **before the first ball**.
+I built this project to see how well historical match data can predict the winner of a men's One Day International. The model uses information available before a match starts, including team Elo ratings, recent results, venue records and toss details.
 
-The project combines historical ball-by-ball data, team-strength ratings, match context and player statistics. It compares statistical and machine-learning models using chronological evaluation, then presents the work through an interactive browser-based dashboard.
+I also built an HTML dashboard so the predictions, player statistics and team selections can be explored without running the Python code.
 
-**[View the project dashboard source](odi_dashboard.html)** · **[Explore the analysis and results below](#results-at-a-glance)**
+## What is included
 
-## Project at a glance
+- A match-level dataset built from Cricsheet ball-by-ball records.
+- Feature engineering for team strength, home advantage, recent form, venue experience and squad experience.
+- Logistic regression and gradient boosting models.
+- A chronological test using matches from 2023 onward, plus a year-by-year walk-forward evaluation.
+- An interactive dashboard with a match predictor, player explorer and Pick your XI page.
 
-| | |
-|---|---|
-| **Problem** | Predict the winning team in men's ODI cricket |
-| **Data** | 2,477 recorded matches, June 2002–October 2026 |
-| **Approach** | Elo ratings, feature engineering, logistic regression and gradient boosting |
-| **Evaluation** | Held-out chronological test and year-by-year walk-forward testing |
-| **Interface** | Four-page interactive HTML dashboard |
-| **Tools** | Python, pandas, NumPy, scikit-learn, Matplotlib, HTML, CSS and JavaScript |
+**Dashboard:** open [odi_dashboard.html](odi_dashboard.html) in a browser. It runs locally and does not need a server.
 
-## Results at a glance
+## Results
 
 | Evaluation | Model | Accuracy |
 |---|---|---:|
 | Held-out test (472 matches, 2023 onward) | Gradient Boosting | **66.5%** |
 | Walk-forward test (1,118 matches, 2016–2026) | Logistic Regression, all features | **67.4%** |
 
-The two figures come from different evaluation procedures and should not be compared as if they were the same test. The test periods also overlap. These are historical results, not guarantees of future performance; the evaluation section explains the limitations.
+These results come from different evaluation setups, so they should not be treated as a direct comparison. The test periods overlap, and I discuss that limitation, along with other weaknesses, in the evaluation section below. The figures describe past matches; they are not a promise of future accuracy.
 
-## Explore the dashboard
+## Main files
 
-The dashboard contains four pages:
-
-1. **Match predictor** — explore team strength and historical match context.
-2. **Predict a match** — select two teams and available match details to obtain a model estimate.
-3. **Player explorer** — inspect recent and all-time batting and bowling statistics.
-4. **Pick your XI** — explore player-based team selections and squad statistics.
-
-To use it, download [odi_dashboard.html](odi_dashboard.html) and open the file in a modern web browser. The dashboard is a static HTML file; no server is required.
-
-## Project structure
-
-| File or folder | Purpose |
+| File | What it does |
 |---|---|
-| `build_dataset.py` | Prepare match-level data and historical team features |
-| `venues.py` | Clean venue names and map grounds to countries |
-| `build_squad_strength.py` | Build historical player-based squad features |
-| `build_player_stats.py` | Calculate player batting and bowling statistics |
-| `train_evaluate.py` | Train models and evaluate the chronological test |
-| `walk_forward.py` | Run year-by-year walk-forward evaluation |
-| `export_picker.py` | Export the model used by the match-picker dashboard |
-| `odi_dashboard.html` | Interactive dashboard |
-| `data/` | Prepared match, rating and player datasets |
-| `results/` | Evaluation metrics, predictions, calibration and model outputs |
+| `build_dataset.py` | Builds the match dataset and historical team features |
+| `venues.py` | Cleans venue names and maps grounds to countries |
+| `build_squad_strength.py` | Calculates player-based squad features |
+| `build_player_stats.py` | Builds batting and bowling statistics |
+| `train_evaluate.py` | Trains and tests the models |
+| `walk_forward.py` | Evaluates the model year by year |
+| `export_picker.py` | Exports the model used by the match-picker page |
+| `odi_dashboard.html` | The interactive dashboard |
 
-## Reproduce the analysis
+The prepared datasets and model outputs are in the `data/` and `results/` folders.
 
-The repository includes prepared datasets and selected results. To rebuild the pipeline from the original Cricsheet files, download and unzip the men's ODI JSON data from [Cricsheet downloads](https://cricsheet.org/downloads/), then follow the commands in [Run it](#run-it).
+**Data source:** [Cricsheet](https://cricsheet.org). The data is provided under the ODC-By licence. Please credit Cricsheet when sharing work based on it.
 
-**Data source:** [Cricsheet](https://cricsheet.org). The data is provided under the ODC-By licence; credit Cricsheet when sharing derived data.
+## Sections
 
-## Project guide
-
-- [Data and preparation](#data)
-- [Features and modelling](#method)
-- [Held-out test and walk-forward evaluation](#test)
-- [Findings and limitations](#what-i-found)
-- [Run the project locally](#run-it)
-- [Interactive predictor and player explorer](#predict-a-match-dashboard-page)
+- [Data](#data)
+- [Method](#method)
+- [Test results](#test)
+- [Findings](#what-i-found)
+- [Limitations](#limits)
+- [Running the project](#run-it)
+- [Predict a match](#predict-a-match-dashboard-page)
+- [Player explorer and Pick your XI](#player-explorer-and-pick-your-xi)
 
 ## Data
 
