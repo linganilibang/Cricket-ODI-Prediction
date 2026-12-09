@@ -1,23 +1,62 @@
 # ODI Win Predictor
 
-A Python machine-learning project for predicting men's One Day International (ODI) match winners using information available before the first ball.
+A reproducible machine-learning project that estimates the winner of a men's One Day International (ODI) cricket match using information available **before the first ball**.
 
-The project builds a reproducible analysis pipeline around historical Cricsheet data, compares baseline and machine-learning models, evaluates predictions with chronological and walk-forward testing, and includes an interactive HTML dashboard.
+The project combines historical ball-by-ball data, team-strength ratings, match context and player statistics. It compares statistical and machine-learning models using chronological evaluation, then presents the work through an interactive browser-based dashboard.
 
-**Project dashboard:** [Open the dashboard HTML file](odi_dashboard.html) (download the file and open it in a browser to use its interactive pages).
+**[View the project dashboard source](odi_dashboard.html)** · **[Explore the analysis and results below](#results-at-a-glance)**
 
-**Tech stack:** Python · pandas · NumPy · scikit-learn · Matplotlib · HTML/CSS/JavaScript
+## Project at a glance
+
+| | |
+|---|---|
+| **Problem** | Predict the winning team in men's ODI cricket |
+| **Data** | 2,477 recorded matches, June 2002–October 2026 |
+| **Approach** | Elo ratings, feature engineering, logistic regression and gradient boosting |
+| **Evaluation** | Held-out chronological test and year-by-year walk-forward testing |
+| **Interface** | Four-page interactive HTML dashboard |
+| **Tools** | Python, pandas, NumPy, scikit-learn, Matplotlib, HTML, CSS and JavaScript |
 
 ## Results at a glance
 
-| Evaluation | Best reported model | Accuracy |
+| Evaluation | Model | Accuracy |
 |---|---|---:|
-| Held-out test (472 matches, 2023 onward) | Gradient Boosting | 66.5% |
-| Walk-forward test (1,118 matches, 2016–2026) | Logistic Regression, all features | 67.4% |
+| Held-out test (472 matches, 2023 onward) | Gradient Boosting | **66.5%** |
+| Walk-forward test (1,118 matches, 2016–2026) | Logistic Regression, all features | **67.4%** |
 
-These are historical test results, not guarantees of future performance. The evaluation section below explains overlap between test periods and other limitations.
+The two figures come from different evaluation procedures and should not be compared as if they were the same test. The test periods also overlap. These are historical results, not guarantees of future performance; the evaluation section explains the limitations.
 
-**Data source:** [Cricsheet](https://cricsheet.org) (ODC-By licence; credit Cricsheet when sharing derived data).
+## Explore the dashboard
+
+The dashboard contains four pages:
+
+1. **Match predictor** — explore team strength and historical match context.
+2. **Predict a match** — select two teams and available match details to obtain a model estimate.
+3. **Player explorer** — inspect recent and all-time batting and bowling statistics.
+4. **Pick your XI** — explore player-based team selections and squad statistics.
+
+To use it, download [odi_dashboard.html](odi_dashboard.html) and open the file in a modern web browser. The dashboard is a static HTML file; no server is required.
+
+## Project structure
+
+| File or folder | Purpose |
+|---|---|
+| `build_dataset.py` | Prepare match-level data and historical team features |
+| `venues.py` | Clean venue names and map grounds to countries |
+| `build_squad_strength.py` | Build historical player-based squad features |
+| `build_player_stats.py` | Calculate player batting and bowling statistics |
+| `train_evaluate.py` | Train models and evaluate the chronological test |
+| `walk_forward.py` | Run year-by-year walk-forward evaluation |
+| `export_picker.py` | Export the model used by the match-picker dashboard |
+| `odi_dashboard.html` | Interactive dashboard |
+| `data/` | Prepared match, rating and player datasets |
+| `results/` | Evaluation metrics, predictions, calibration and model outputs |
+
+## Reproduce the analysis
+
+The repository includes prepared datasets and selected results. To rebuild the pipeline from the original Cricsheet files, download and unzip the men's ODI JSON data from [Cricsheet downloads](https://cricsheet.org/downloads/), then follow the commands in [Run it](#run-it).
+
+**Data source:** [Cricsheet](https://cricsheet.org). The data is provided under the ODC-By licence; credit Cricsheet when sharing derived data.
 
 ## Project guide
 
